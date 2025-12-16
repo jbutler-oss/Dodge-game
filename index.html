@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dodge Game</title>
+<style>
+body{margin:0;overflow:hidden;background:#222;color:#fff;font-family:sans-serif;}
+#player{position:absolute;width:50px;height:50px;background:#0f0;bottom:10px;left:50%;transform:translateX(-50%);}
+#enemy{position:absolute;width:50px;height:50px;background:#f00;top:0;left:50%;transform:translateX(-50%);}
+#score{position:absolute;top:10px;left:10px;font-size:24px;}
+</style>
+</head>
+<body>
+<div id="player"></div>
+<div id="enemy"></div>
+<div id="score">Score: 0</div>
+<script>
+let player=document.getElementById('player'),enemy=document.getElementById('enemy'),score=document.getElementById('score');
+let px=window.innerWidth/2-25,py=window.innerHeight-60;
+let ex=Math.random()*(window.innerWidth-50),ey=0,spd=3,s=0;
+document.addEventListener('keydown',e=>{
+if(e.key==='ArrowLeft'){px-=20;if(px<0)px=0;}
+if(e.key==='ArrowRight'){px+=20;if(px>window.innerWidth-50)px=window.innerWidth-50;}
+player.style.left=px+'px';
+});
+function loop(){
+ey+=spd;
+if(ey>window.innerHeight-50){ey=0;ex=Math.random()*(window.innerWidth-50);s++;score.innerText='Score: '+s;}
+enemy.style.left=ex+'px';
+enemy.style.top=ey+'px';
+if(px<ex+50 && px+50>ex && py<ey+50 && py+50>ey){alert('Game Over! Score: '+s);px=window.innerWidth/2-25;ey=0;s=0;score.innerText='Score: 0';}
+requestAnimationFrame(loop);
+}
+loop();
+</script>
+</body>
+</html>
